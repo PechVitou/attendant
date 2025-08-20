@@ -1,0 +1,360 @@
+.qr-container {
+  max-width: 900px;
+  padding: 30px 35px;
+  background-color: #f9f9f9;
+  border-radius: 12px;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  display: flex;
+  flex-wrap: wrap;
+
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+
+  margin-left: auto;
+  margin-right: auto;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 5px;
+}
+
+/* Each form-row: label and select side by side */
+.qr-container .form-row {
+  flex: 1 1 48%;
+  /* two columns */
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Label styles - fixed width */
+.qr-container .form-row label {
+  flex: 0 0 130px;
+  font-weight: 600;
+  font-size: 1rem;
+  color: #222;
+  user-select: none;
+}
+
+/* Select dropdown fills remaining space */
+.qr-container .form-row select {
+  flex: 1 1 auto;
+  padding: 11px 14px;
+  font-size: 1rem;
+  border-radius: 8px;
+  border: 1.8px solid #ccc;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+  background-color: white;
+  cursor: pointer;
+}
+
+.qr-container .form-row select:focus {
+  outline: none;
+  border-color: #0069d9;
+  box-shadow: 0 0 9px rgba(0, 105, 217, 0.7);
+}
+
+/* Submit button styling - full width below inputs, centered */
+.qr-container button {
+  flex: 1 1 100%;
+  width: 100%;
+  margin: 5px auto 0;
+  padding: 14px 24px;
+  font-size: 1.15rem;
+  font-weight: 700;
+  border: none;
+  border-radius: 10px;
+  background-color: #0069d9;
+  color: white;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  display: block;
+  box-shadow: 0 4px 12px rgba(0, 105, 217, 0.4);
+}
+
+.qr-container button:hover {
+  background-color: #004a9f;
+}
+
+/* Validation errors */
+.qr-container .validation-errors {
+  flex: 1 1 100%;
+  background-color: #ffe6e6;
+  border: 2px solid #ff4d4d;
+  color: #b30000;
+  padding: 16px 20px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 1rem;
+  margin-bottom: 28px;
+  box-shadow: inset 0 0 10px #ffcccc;
+}
+
+/* QR code section */
+.qr-container .qr-display {
+  flex: 1 1 100%;
+  text-align: center;
+  margin-top: 48px;
+}
+
+.qr-container .qr-display h2 {
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 18px;
+  font-size: 1.5rem;
+}
+
+.qr-container .qr-display p {
+  font-weight: 600;
+  color: #444;
+  margin-bottom: 28px;
+  font-size: 1.1rem;
+}
+
+.qr-container .qr-display svg {
+  max-width: 340px;
+  height: auto;
+  border: 3.5px solid #0069d9;
+  padding: 14px;
+  border-radius: 16px;
+  background-color: white;
+  margin: 0 auto;
+  display: block;
+  box-shadow: 0 6px 18px rgba(0, 105, 217, 0.35);
+}
+
+/* Responsive: stack inputs vertically on narrow screens */
+@media (max-width: 700px) {
+  .qr-container {
+    padding: 25px 20px;
+  }
+
+  .qr-container .form-row {
+    flex-direction: column;
+    flex: 1 1 100%;
+    gap: 8px;
+  }
+
+  .qr-container .form-row label {
+    flex: none;
+    width: 100%;
+    margin-bottom: 6px;
+  }
+
+  .qr-container .form-row select {
+    padding: 9px 12px;
+    font-size: 0.95rem;
+    width: 100%;
+  }
+
+  .qr-container button {
+    max-width: 100%;
+    /* margin-top: 32px; */
+  }
+}
+
+
+/* Popup modal background */
+.qr-modal {
+  display: none;
+  /* hidden by default */
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100vw;
+  height: 100vh;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(2px);
+}
+
+/* Modal content box */
+.qr-modal-content {
+  background-color: #fff;
+  margin: 8% auto;
+  padding: 30px 40px 40px;
+  border-radius: 16px;
+  max-width: 650px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+  position: relative;
+  text-align: center;
+}
+
+/* Close button (X) */
+.qr-close {
+  position: absolute;
+  top: 14px;
+  right: 20px;
+  color: #444;
+  font-size: 28px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+  transition: color 0.3s ease;
+}
+
+.qr-close:hover {
+  color: #007bff;
+}
+
+#qrArea {
+  display: flex;
+  flex-direction: column;
+  /* stack buttons vertically */
+  width: 100%;
+  max-width: 900px;
+  /* match container width */
+  gap: 12px;
+  /* spacing between buttons */
+  margin: 10px auto 0 auto;
+  /* center horizontally */
+  /* optional padding */
+  box-sizing: border-box;
+}
+
+/* Make buttons full width inside #qrArea */
+#qrArea button {
+  width: 100%;
+  padding: 14px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+  border-radius: 10px;
+  cursor: pointer;
+  border: none;
+  transition: background-color 0.3s ease;
+  display: block;
+}
+
+/* Show QR Code button style */
+.btn-show-qr {
+  background-color: #007bff;
+  color: white;
+}
+
+.btn-show-qr:hover {
+  background-color: #0056b3;
+}
+
+/* Close Session button style */
+.btn-close-session {
+  background-color: #dc3545;
+  color: white;
+}
+
+.btn-close-session:hover {
+  background-color: #a71d2a;
+}
+
+/* Optional: remove any conflicting styles from outside */
+.qr-container>#qrArea {
+  width: 100%;
+}
+
+/* QR code SVG inside modal */
+/* QR code SVG inside modal */
+.qr-modal-content svg {
+  max-width: 600px;
+  /* Increased from 420px */
+  width: 100%;
+  /* Make it responsive to modal width */
+  height: auto;
+  margin-top: 20px;
+  border: 3px solid #007bff;
+  border-radius: 12px;
+  padding: 12px;
+  /* Slightly increased padding */
+  background-color: #fff;
+  box-shadow: 0 4px 14px rgba(0, 123, 255, 0.3);
+}
+
+.btn-close-session {
+  display: inline-block;
+  margin: 12px auto 0;
+  padding: 12px 28px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: white;
+  background-color: #dc3545 !important;
+  /* red */
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btn-close-session:hover {
+  background-color: #a71d2a !important;
+}
+
+@media (max-width: 600px) {
+  .qr-container {
+    padding: 18px 15px;
+    border-radius: 8px;
+  }
+
+  /* Stack fields full width */
+  .qr-container .form-row {
+    flex-direction: column;
+    gap: 6px;
+    flex: 1 1 100%;
+  }
+
+  /* Labels above inputs */
+  .qr-container .form-row label {
+    width: 100%;
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+  }
+
+  /* Inputs smaller padding */
+  .qr-container .form-row select {
+    padding: 9px 12px;
+    font-size: 0.95rem;
+    width: 100%;
+  }
+
+  /* Buttons full width & smaller font */
+  .qr-container button,
+  #qrArea button {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  /* QR display text smaller */
+  .qr-container .qr-display h2 {
+    font-size: 1.2rem;
+  }
+
+  .qr-container .qr-display p {
+    font-size: 1rem;
+  }
+
+  /* QR code smaller */
+  .qr-container .qr-display svg,
+  .qr-modal-content svg {
+    max-width: 260px;
+    padding: 10px;
+    border-width: 2px;
+  }
+
+  /* Modal smaller padding */
+  .qr-modal-content {
+    margin: 12% auto;
+    padding: 20px 16px;
+    max-width: 90%;
+  }
+
+  .qr-close {
+    font-size: 24px;
+    top: 8px;
+    right: 12px;
+  }
+}

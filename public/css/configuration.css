@@ -1,0 +1,331 @@
+/* Toast styles */
+#toast-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1050;
+  min-width: 220px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.toast {
+  background: #444; /* Dark gray background */
+  color: #eee; /* Light gray text */
+  padding: 14px 24px;
+  margin-top: 12px;
+  border-radius: 6px;
+  opacity: 0.95;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  animation: fadeOut 0.6s ease forwards;
+  animation-delay: 3.5s;
+  cursor: default;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.modal {
+  position: fixed;
+  inset: 0; /* top/right/bottom/left 0 */
+  background: rgba(0, 0, 0, 0.05); /* Darker semi-transparent overlay */
+  display: none; /* Hidden by default */
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1100;
+}
+
+/* Show modal */
+.modal.show {
+  display: flex; /* Flexbox centering */
+}
+
+/* Modal dialog container */
+.modal-dialog {
+  background: #fff;
+  border-radius: 8px;
+  max-width: 460px;
+  width: 100%;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.01);
+  animation: fadeIn 0.3s ease forwards;
+  border: 1px solid #ccc;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #222;
+  overflow: hidden; /* prevent overflow inside modal */
+}
+
+/* Modal content padding */
+.modal-content {
+  padding: 1.5rem 2rem;
+}
+
+/* Modal header */
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #ddd;
+  padding-bottom: 0.75rem;
+}
+
+.modal-header h5 {
+  margin: 0;
+  font-weight: 700;
+  font-size: 1.25rem;
+  color: #222;
+}
+
+.modal-body label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-weight: 600;
+  color: #333;
+  font-size: 1rem;
+  user-select: none;
+}
+
+/* Modal input fields */
+.modal-body input[type="text"],
+.modal-body textarea,
+.modal-body select {
+  width: 100%;
+  padding: 10px 12px;
+  font-size: 1rem;
+  font-weight: 500;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+  color: #222;
+  background-color: #fff;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  font-family: inherit;
+}
+
+/* Input focus state */
+.modal-body input[type="text"]:focus,
+.modal-body textarea:focus,
+.modal-body select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 8px #a8c0ff;
+}
+
+/* Close button style */
+.btn-close {
+  font-size: 1.5rem;
+  line-height: 1;
+  background: none;
+  border: none;
+  color: #666;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.btn-close:hover {
+  color: #333;
+}
+
+/* Modal body */
+.modal-body {
+  margin-top: 1rem;
+  color: #444;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Modal footer */
+.modal-footer {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+/* Buttons inside modal */
+.btn {
+  padding: 0.5rem 1.25rem;
+  font-weight: 600;
+  font-size: 1rem;
+  border-radius: 6px;
+  width: 50%;
+  cursor: pointer;
+  border: none;
+  user-select: none;
+  transition: background-color 0.25s ease;
+}
+
+.btn-primary {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.btn-primary:hover {
+  background-color: #0056b3;
+}
+
+.btn-secondary {
+  background-color: #6c757d;
+  color: #fff;
+}
+
+.btn-secondary:hover {
+  background-color: #545b62;
+}
+
+.btn-danger {
+  background-color: #dc3545;
+  color: #fff;
+}
+
+.btn-danger:hover {
+  background-color: #a71d2a;
+}
+
+.config-container {
+  display: flex;
+  flex-direction: column;  /* stack vertically */
+  gap: 24px;               /* spacing between cards */
+  padding: 1rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #fff;
+  color: #222;
+}
+
+.config-card {
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  padding: 20px 25px;
+  width: 100%;             /* full width */
+  background: #fafafa;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  transition: box-shadow 0.3s ease;
+  color: #222;
+}
+
+.config-card:hover {
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+}
+
+.config-card h2 {
+  margin-bottom: 18px;
+  color: #222;
+  font-weight: 700;
+  font-size: 1.4rem;
+  border-bottom: 2px solid #ccc;
+  padding-bottom: 6px;
+  user-select: none;
+}
+
+
+.input-cell {
+  width: 100%;
+  margin-right: 20px;
+}
+
+/* Form table */
+.form-table input[type=text] {
+  width: 99%;
+  padding: 10px 14px;
+  box-sizing: border-box;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: #222;
+  font-weight: 500;
+  transition: border-color 0.3s ease;
+  background: #fff;
+}
+
+.form-table input[type=text]:focus {
+  border-color: #666;
+  outline: none;
+  box-shadow: 0 0 8px #aaa;
+}
+
+.form-table button {
+  padding: 10px 24px;
+  background-color: #007bff; 
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.25s ease;
+}
+
+.form-table button:hover {
+  background-color: #0056b3; 
+}
+
+/* Dummy tables */
+.dummy-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-size: 0.95rem;
+  color: #222;
+}
+
+.dummy-table th,
+.dummy-table td {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 15px;
+  text-align: left;
+  user-select: text;
+  vertical-align: middle;
+  color: #222;
+}
+
+/* Make first column take remaining space */
+.dummy-table th:first-child,
+.dummy-table td:first-child {
+  width: 100%; /* Take all available width */
+}
+
+/* Actions column */
+.dummy-table th:last-child,
+.dummy-table td:last-child {
+  width: 150px; /* Fixed width for action buttons */
+  text-align: right; /* Push content to the right */
+  white-space: nowrap;
+}
+
+.dummy-table thead th {
+  background-color: #eee;
+  font-weight: 600;
+  color: #222;
+}
+
+.dummy-table tbody tr:nth-child(odd) {
+  background-color: #f9f9f9;
+}
+
+/* Action buttons */
+.action-buttons button {
+  margin-right: 10px;
+  padding: 6px 14px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+  user-select: none;
+  color: #fff;
+}
+
+.action-buttons button.edit-btn {
+  background-color: #007bff;
+}
+
+.action-buttons button.edit-btn:hover {
+  background-color: #0056b3;
+}
+
+.action-buttons button.delete-btn {
+  background-color: #b33a3a;
+}
+
+.action-buttons button.delete-btn:hover {
+  background-color: #7a2222;
+}

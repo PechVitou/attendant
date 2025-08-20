@@ -1,0 +1,667 @@
+.attendance-list-container {
+  width: 100%;
+  border-radius: 12px;
+  /* box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1); */
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.attendance-list-container h2 {
+  margin-bottom: 2rem;
+  font-weight: 800;
+  font-size: 2rem;
+  text-align: center;
+  color: #222;
+  letter-spacing: 0.05em;
+}
+
+.filter-form {
+  margin-bottom: 2rem;
+}
+
+.filter-card {
+  width: 100%;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+}
+
+.filters {
+  display: flex;
+  flex-wrap: nowrap;
+  /* Keep items in one row */
+  gap: 1.5rem;
+  align-items: flex-end;
+  /* Align buttons with inputs vertically */
+  justify-content: center;
+}
+
+.filter-item {
+  display: flex;
+  flex-direction: column;
+  /* Make inputs wider */
+  width: 100%;
+}
+
+.filter-item label {
+  margin-bottom: 0.6rem;
+  font-weight: 700;
+  color: #444;
+  font-size: 1.1rem;
+  /* Bigger font */
+  letter-spacing: 0.03em;
+}
+
+.filter-item select,
+.filter-item input[type="date"] {
+  padding: 10px 14px;
+  border: 2px solid #cfd8dc;
+  border-radius: 8px;
+  font-size: 1.1rem;
+  /* Bigger input text */
+  background-color: #fefefe;
+  transition: border-color 0.3s ease;
+}
+
+.filter-item select:focus,
+.filter-item input[type="date"]:focus {
+  outline: none;
+  border-color: #4a90e2;
+  width: 100%;
+  box-shadow: 0 0 8px rgba(74, 144, 226, 0.6);
+}
+
+.filter-submit {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  /* min-width: 220px; */
+  /* Enough width for buttons */
+  align-items: center;
+  justify-content: center;
+  /* Vertically center buttons */
+  margin-left: auto;
+  /* Push buttons to far right */
+}
+
+.filter-submit button,
+.filter-submit .btn-clear {
+  padding: 10px 26px;
+  font-size: 1.1rem;
+  background-color: #1e90ff;
+  color: white;
+  font-weight: 700;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 5px 12px rgba(30, 144, 255, 0.35);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  /* prevent button text wrapping */
+}
+
+.filter-submit button:hover,
+.filter-submit .btn-clear:hover {
+  background-color: #0f69d1;
+  box-shadow: 0 7px 18px rgba(15, 105, 209, 0.5);
+}
+
+.filter-submit .btn-clear {
+  background-color: #f11515;
+  box-shadow: 0 5px 12px rgba(108, 117, 125, 0.35);
+}
+
+.filter-submit .btn-clear:hover {
+  background-color: #e43131;
+  box-shadow: 0 7px 18px rgba(90, 98, 104, 0.5);
+}
+
+.attendance-table {
+  /* width: calc(100vw - 310px); */
+  /* max-width: calc(100vw - 310px); */
+  width: 100%;
+  height: 100%;
+  border-collapse: separate;
+  border-spacing: 0 12px;
+  font-size: 1rem;
+  table-layout: fixed;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border-radius: 18px;
+  /* overflow: hidden; */
+  /* overflow-x: auto; */
+  background: #fff;
+}
+
+.attendance-table thead tr {
+  background-color: #007bff;
+  color: #fff;
+  text-align: left;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.03em;
+}
+
+.attendance-table th,
+.attendance-table td {
+  padding: 14px 15px;
+  border: none;
+  vertical-align: middle;
+  overflow-wrap: break-word;
+  /* min-width: 120px; */
+  /* max-height: 50px; */
+}
+
+/* Make the ID column narrower */
+.attendance-table th:first-child,
+.attendance-table td:first-child {
+  width: 60px;
+  /* or a value that fits your design */
+  max-width: 60px;
+  text-align: center;
+  /* optional: center the ID number */
+  white-space: nowrap;
+  /* prevent wrapping in ID */
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attendance-table th:nth-child(2),
+.attendance-table td:nth-child(2) {
+  width: 200px;
+  /* adjust as needed */
+  min-width: 200px;
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attendance-table th:nth-child(3),
+.attendance-table td:nth-child(3) {
+  width: 180px;
+  /* adjust as needed */
+  min-width: 180px;
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.attendance-table th:nth-child(4),
+.attendance-table td:nth-child(4) {
+  width: 180px;
+  /* adjust as needed */
+  max-width: 180px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attendance-table th:nth-child(5),
+.attendance-table td:nth-child(5) {
+  width: 100px;
+  /* adjust as needed */
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attendance-table th:nth-child(6),
+.attendance-table td:nth-child(6) {
+  width: 75px;
+  /* adjust as needed */
+  max-width: 75px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.attendance-table th:nth-child(7),
+.attendance-table td:nth-child(7) {
+  width: 200px;
+  /* adjust as needed */
+  max-width: 200px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.attendance-table th:nth-child(8),
+.attendance-table td:nth-child(8) {
+  width: 100px;
+  /* adjust as needed */
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.attendance-table th:nth-child(9),
+.attendance-table td:nth-child(9) {
+  width: 100px;
+  /* adjust as needed */
+  max-width: 100px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+.attendance-table th:last-child,
+.attendance-table td:last-child {
+  width: 250px;
+  /* or any size you want */
+  max-width: 250px;
+  white-space: nowrap;
+}
+
+.attendance-table tbody tr {
+  background-color: #fefefe;
+  transition: background-color 0.25s ease;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+  border-radius: 8px;
+}
+
+.attendance-table tbody tr:hover {
+  background-color: #e6f0ff;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 123, 255, 0.15);
+}
+
+.attendance-table tbody tr:nth-child(even) {
+  background-color: #f9fbff;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+.actions .btn {
+  padding: 7px 14px;
+  font-size: 0.85rem;
+  border-radius: 6px;
+  text-decoration: none;
+  color: white;
+  user-select: none;
+  transition: background-color 0.3s ease, transform 0.15s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+.actions .btn:active {
+  transform: scale(0.95);
+}
+
+.btn-show {
+  background-color: #17a2b8;
+  height: 35px;
+}
+
+.btn-show:hover {
+  background-color: #117a8b;
+}
+
+.btn-edit {
+  background-color: #ffc107;
+  height: 35px;
+  color: #212529;
+}
+
+.btn-edit:hover {
+  background-color: #d39e00;
+  color: white;
+}
+
+.btn-delete {
+  background-color: #dc3545;
+  height: 35px;
+  border: none;
+  cursor: pointer;
+  color: white;
+  box-shadow: 0 3px 8px rgba(220, 53, 69, 0.6);
+}
+
+.btn-delete:hover {
+  background-color: #a71d2a;
+  box-shadow: 0 4px 12px rgba(167, 29, 42, 0.7);
+}
+
+.inline-form {
+  display: inline;
+}
+
+.no-data {
+  text-align: center;
+  padding: 30px 0;
+  color: #888;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+}
+
+.pagination-wrapper {
+  margin-top: 2rem;
+  text-align: center;
+}
+
+/* Modal Overlay */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.2);
+  z-index: 9999;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Show modal */
+.modal-overlay.active {
+  display: flex;
+}
+
+/* Modal Content */
+.modal {
+  background: #fff;
+  border-radius: 8px;
+  padding: 2rem;
+  max-width: 600px;
+  width: 100%;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.15);
+  position: relative;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.modal h3 {
+  margin-top: 0;
+  font-weight: 700;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  color: #888;
+  transition: color 0.3s ease;
+}
+
+.modal-close:hover {
+  color: #000;
+}
+
+/* Modal form styles */
+.modal form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.modal label {
+  font-weight: 600;
+  /* margin-bottom: 0.25rem; */
+}
+
+.modal input[type="text"],
+.modal input[type="datetime-local"],
+.modal input[type="date"],
+.modal select {
+  padding: 8px 12px;
+  border: 1.5px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: border-color 0.3s ease;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.modal input[type="text"]:focus,
+.modal input[type="datetime-local"]:focus,
+.modal input[type="date"]:focus,
+.modal select:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 6px rgba(0, 123, 255, 0.4);
+}
+
+.modal button[type="submit"] {
+  background-color: #007bff;
+  color: white;
+  padding: 10px 16px;
+  border: none;
+  border-radius: 6px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.modal button[type="submit"]:hover {
+  background-color: #0056b3;
+}
+
+@media (max-width: 1480px) {
+
+  .filter-card {
+    max-width: calc(100vw - 310px);
+    overflow-x: auto;
+  }
+
+  .table-card {
+    max-width: calc(100vw - 310px);
+    overflow-x: auto;
+  }
+
+  .attendance-table {
+    max-width: calc(100vw - 310px);
+  }
+
+  .filters {
+    gap: 15px;
+  }
+
+  .filter-submit {
+    justify-content: center;
+  }
+
+  .filter-submit button,
+  .filter-submit .btn-clear {
+    width: 100%;
+  }
+
+  .table-card {
+    max-width: calc(100vw - 310px);
+    overflow-x: auto;
+  }
+
+  .attendance-table {
+    max-width: calc(100vw - 310px);
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+
+/* Large screens but below 1350px */
+@media (max-width: 1375px) {
+  .table-card {
+    max-width: calc(100vw - 310px);
+    overflow-x: auto;
+  }
+
+  .attendance-table {
+    max-width: calc(100vw - 310px);
+  }
+
+  .attendance-table th,
+  .attendance-table td {
+    min-width: 150px;
+  }
+
+  /* .filter-submit {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    justify-content: center;
+  } */
+}
+
+/* iPad and medium screens */
+@media (max-width: 1024px) {
+
+  .attendance-list-container {
+    width: 100%;
+  }
+
+  .filter-card {
+    max-width: calc(100vw - 50px);
+    overflow-x: auto;
+  }
+
+  .table-card {
+    max-width: calc(100vw - 50px);
+    overflow-x: auto;
+  }
+
+  .attendance-table {
+    max-width: calc(100vw - 50px);
+    font-size: 14px;
+  }
+
+  .attendance-table th:last-child,
+  .attendance-table td:last-child {
+    min-width: 180px;
+  }
+
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-submit {
+    /* flex-direction: column; */
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .filter-submit button,
+  .filter-submit .btn-clear {
+    width: 100%;
+  }
+
+  /* Modal adjustments for mobile */
+  .modal {
+    max-width: 90%;
+    padding: 1rem;
+  }
+
+  .modal h3 {
+    font-size: 1.2rem;
+  }
+}
+
+/* Small tablets and phones */
+@media (max-width: 768px) {
+  .filters {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 1rem;
+  }
+
+  .filter-item {
+    width: 100%;
+  }
+
+  .filter-submit {
+    margin-left: 0;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .table-card {
+    max-width: calc(100vw - 50px);
+    overflow-x: auto;
+  }
+
+  .attendance-table {
+    max-width: calc(100vw - 50px);
+    font-size: 13px;
+  }
+
+  .attendance-table th,
+  .attendance-table td {
+    padding: 10px 8px;
+  }
+}
+
+/* Phones and very small screens */
+@media (max-width: 600px) {
+
+  .table-card {
+    max-width: calc(100vw - 50px);
+    overflow-x: auto;
+  }
+
+  .attendance-table {
+    max-width: calc(100vw - 50px);
+    font-size: 12px;
+  }
+
+  /* Make filter fields stack */
+  .filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-submit {
+    /* flex-direction: column; */
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .filter-submit button,
+  .filter-submit .btn-clear {
+    width: 100%;
+  }
+
+  /* Modal adjustments for mobile */
+  .modal {
+    max-width: 90%;
+    padding: 1rem;
+  }
+
+  .modal h3 {
+    font-size: 1.2rem;
+  }
+}
